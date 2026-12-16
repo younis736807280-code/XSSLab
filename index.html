@@ -18,7 +18,7 @@
 </div></main><footer>XSSLab is an educational demonstration, not a production vulnerability scanner. Practice only in systems you own or are explicitly authorized to test.</footer>
 <script>
 const $=id=>document.getElementById(id);
-function frame(id,html){$(id).srcdoc='<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;padding:14px;color:#182334} .out{padding:10px;border:1px solid #ccd4df;border-radius:8px;min-height:35px}</style>'+html;}
+function frame(id,html){$(id).srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'"><style>body{font:16px system-ui;padding:14px;color:#182334} .out{padding:10px;border:1px solid #ccd4df;border-radius:8px;min-height:35px}</style>'+html;}
 function escaped(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.tab)}));
 $('reflectRun').onclick=()=>{const v=$('reflectInput').value;frame('reflectFrame','<h3>Search result</h3><div class="out"><script>document.querySelector(".out").innerHTML='+JSON.stringify(v).replace(/</g,'\\u003c')+'<\/script></div>');$('reflectStatus').textContent='Vulnerable HTML insertion demonstrated in isolated frame.'};
